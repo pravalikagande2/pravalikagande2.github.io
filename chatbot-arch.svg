@@ -1,0 +1,93 @@
+<svg width="600" height="500" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg" style="background-color:#ffffff; font-family: 'Inter', sans-serif; color: #1e293b;">
+    <!-- Definitions for markers and shadows -->
+    <defs>
+        <marker id="arrowhead-request" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" fill="#0ea5e9">
+            <polygon points="0 0, 8 3, 0 6" />
+        </marker>
+        <marker id="arrowhead-response" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" fill="#16a34a">
+            <polygon points="0 0, 8 3, 0 6" />
+        </marker>
+        <filter id="shadow-box" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.08"/>
+        </filter>
+    </defs>
+
+    <!-- Main Title -->
+    <text x="300" y="45" font-size="22" font-weight="bold" text-anchor="middle" fill="#0f172a">Medical ChatBot: RAG Architecture</text>
+
+    <!-- Components -->
+    <!-- Layer 1: Frontend -->
+    <g transform="translate(200, 90)" filter="url(#shadow-box)">
+        <rect width="200" height="75" rx="12" ry="12" fill="#f8fafc" stroke="#e2e8f0"/>
+        <g transform="translate(20, 22) scale(1.6)">
+            <circle cx="12" cy="12" r="2.5" fill="#0ea5e9"/>
+            <ellipse cx="12" cy="12" rx="10" ry="4" stroke="#0ea5e9" stroke-width="1.5" fill="none" transform="rotate(60 12 12)"/>
+            <ellipse cx="12" cy="12" rx="10" ry="4" stroke="#0ea5e9" stroke-width="1.5" fill="none" transform="rotate(120 12 12)"/>
+            <ellipse cx="12" cy="12" rx="10" ry="4" stroke="#0ea5e9" stroke-width="1.5" fill="none"/>
+        </g>
+        <text x="65" y="35" font-weight="bold" font-size="16" fill="#0f172a">React.js Frontend</text>
+        <text x="65" y="55" font-size="13" fill="#64748b">User Interface</text>
+    </g>
+
+    <!-- Layer 2: Backend -->
+    <g transform="translate(200, 210)" filter="url(#shadow-box)">
+        <rect width="200" height="75" rx="12" ry="12" fill="#f8fafc" stroke="#e2e8f0"/>
+        <g transform="translate(20, 22) scale(1.6)">
+           <path d="M14.66 15.66A8 8 0 1118 8a6.55 6.55 0 00-3.34-5.66" fill="none" stroke="#0ea5e9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+           <path d="M9.34 8.34A8 8 0 106 16a6.55 6.55 0 003.34-5.66" fill="none" stroke="#0ea5e9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text x="65" y="35" font-weight="bold" font-size="16" fill="#0f172a">Flask Backend</text>
+        <text x="65" y="55" font-size="13" fill="#64748b">API and Logic Handler</text>
+    </g>
+    
+    <!-- Layer 3: AI & Data -->
+    <!-- FAISS -->
+    <g transform="translate(40, 360)" filter="url(#shadow-box)">
+        <rect width="200" height="75" rx="12" ry="12" fill="#f8fafc" stroke="#e2e8f0"/>
+        <g transform="translate(20, 22) scale(1.6)">
+            <rect x="2" y="7" width="4" height="10" rx="1" fill="#0ea5e9"/>
+            <rect x="8" y="4" width="4" height="16" rx="1" fill="#0ea5e9"/>
+            <rect x="14" y="10" width="4" height="4" rx="1" fill="#0ea5e9"/>
+            <rect x="20" y="7" width="4" height="10" rx="1" fill="#0ea5e9"/>
+        </g>
+        <text x="65" y="35" font-weight="bold" font-size="16" fill="#0f172a">FAISS</text>
+        <text x="65" y="55" font-size="13" fill="#64748b">Vector Database</text>
+    </g>
+
+    <!-- Mistral 7B LLM -->
+    <g transform="translate(360, 360)" filter="url(#shadow-box)">
+        <rect width="200" height="75" rx="12" ry="12" fill="#f8fafc" stroke="#e2e8f0"/>
+        <g transform="translate(20, 22) scale(1.6)">
+            <path d="M18.33 16.08a2.67 2.67 0 01-2.2-4.24l2.1-3.23a2.67 2.67 0 014.4 2.14l-2.1 3.23a2.67 2.67 0 01-2.2 2.1zM5.67 7.92a2.67 2.67 0 012.2 4.24l-2.1 3.23a2.67 2.67 0 01-4.4-2.14l2.1-3.23a2.67 2.67 0 012.2-2.1z" fill="#0ea5e9"/>
+        </g>
+        <text x="65" y="35" font-weight="bold" font-size="16" fill="#0f172a">Mistral 7B LLM</text>
+        <text x="65" y="55" font-size="13" fill="#64748b">Language Model</text>
+    </g>
+
+    <!-- Arrows and Labels -->
+    <!-- 1. User Query (React -> Flask) -->
+    <path d="M 300 165 V 210" stroke="#0ea5e9" stroke-width="2" marker-end="url(#arrowhead-request)" fill="none"/>
+    <text x="345" y="185" text-anchor="start" font-size="12" fill="#64748b">1. User Query</text>
+    
+    <!-- 2. Retrieve Context (Flask -> FAISS) -->
+    <path d="M 280 285 Q 240 320, 180 360" stroke="#0ea5e9" stroke-width="2" marker-end="url(#arrowhead-request)" fill="none"/>
+    <text x="225" y="320" text-anchor="middle" font-size="12" fill="#64748b">2. Retrieve Context</text>
+
+    <!-- 3. Return Context (FAISS -> Flask) -->
+    <path d="M 160 360 Q 220 320, 260 285" stroke="#0ea5e9" stroke-width="2" marker-end="url(#arrowhead-request)" stroke-dasharray="5 3" fill="none"/>
+    <text x="185" y="345" text-anchor="middle" font-size="12" fill="#64748b">3. Return Context</text>
+
+    <!-- 4. Send Augmented Prompt (Flask -> LLM) -->
+    <path d="M 320 285 Q 360 320, 420 360" stroke="#0ea5e9" stroke-width="2" marker-end="url(#arrowhead-request)" fill="none"/>
+    <text x="375" y="320" text-anchor="middle" font-size="12" fill="#64748b">4. Send Augmented Prompt</text>
+
+    <!-- 5. Generated Answer (LLM -> Flask) -->
+    <path d="M 440 360 Q 380 320, 340 285" stroke="#16a34a" stroke-width="2" marker-end="url(#arrowhead-response)" fill="none"/>
+    <text x="415" y="345" text-anchor="middle" font-size="12" fill="#16a34a">5. Generated Answer</text>
+    
+    <!-- 6. Final Response (Flask -> React) -->
+    <path d="M 280 210 V 165" stroke="#16a34a" stroke-width="2" marker-end="url(#arrowhead-response)" fill="none"/>
+    <text x="255" y="185" text-anchor="end" font-size="12" fill="#16a34a">6. Final Response</text>
+
+</svg>
+

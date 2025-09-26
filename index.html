@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pravalika Gande | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #f8fafc; /* Tailwind slate-50 */
+            color: #1e293b; /* Tailwind slate-800 */
+        }
+
+        .gradient-text {
+            background: rgb(84, 169, 255); /* sky-500 to indigo-500 */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Animation for sections fading in on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal Styles */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(15, 23, 42, 0.7); /* slate-900 with opacity */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 1rem;
+        }
+        .modal-content {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .modal-content h2, .modal-content h3 {
+             color: #0f172a; /* slate-900 */
+        }
+        .modal-content p, .modal-content li {
+            color: #475569; /* slate-600 */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold gradient-text">PG</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#about" class="text-slate-600 hover:text-sky-500 transition-colors">About</a>
+                <a href="#skills" class="text-slate-600 hover:text-sky-500 transition-colors">Skills</a>
+                <a href="#projects" class="text-slate-600 hover:text-sky-500 transition-colors">Projects</a>
+                <a href="#education" class="text-slate-600 hover:text-sky-500 transition-colors">Education</a>
+                <a href="#contact" class="text-slate-600 hover:text-sky-500 transition-colors">Contact</a>
+            </nav>
+            <a href="mailto:your.email@example.com" class="hidden md:block bg-sky-600 hover:bg-sky-800 text-white font-semibold py-2 px-4 rounded-lg transition-transform transform hover:scale-105">
+                Hire Me
+            </a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6">
+        
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex flex-col justify-center items-center text-center pt-20">
+            <div class="max-w-4xl">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 text-slate-900">
+                    Pravalika Gande
+                </h1>
+                <h2 class="text-2xl md:text-4xl lg:text-5xl font-semibold mb-6 gradient-text">
+                    Solving Complex Problems with Code and AI.
+                </h2>
+                <p class="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto mb-8">
+                    A Computer Science engineer with a passion for innovation and implementing complex AI and backend solutions. Eager to contribute my problem-solving skills to groundbreaking technology projects.
+                </p>
+                <div class="flex justify-center items-center space-x-6 mb-8">
+                    <a href="https://linkedin.com/in/pravalika-gande-a96113315/" target="_blank" class="text-slate-500 hover:text-sky-500 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg>
+                    </a>
+                    <a href="https://github.com/pravalikagande2" target="_blank" class="text-slate-500 hover:text-sky-500 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg>
+                    </a>
+                    <a href="https://leetcode.com/u/Pravalikagande/" target="_blank" class="text-slate-500 hover:text-sky-500 transition-colors">
+                       <svg class="w-6 h-6" fill="currentColor" role="img" viewBox="0 0 24 24"><path d="M13.48 4.26a1.75 1.75 0 0 0-2.96 0L4.92 18H2.25a.75.75 0 0 0 0 1.5h2.92a1.75 1.75 0 0 0 1.5-2.61L12 5.51l5.33 11.39a1.75 1.75 0 0 0 1.5 2.61h2.92a.75.75 0 0 0 0-1.5h-2.67l-5.6-12.14z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="py-20 lg:py-32 reveal">
+             <div class="grid md:grid-cols-5 gap-12 items-center">
+                <div class="md:col-span-3">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-slate-900">About Me</h2>
+                    <p class="text-slate-600 mb-4 text-lg">
+                        I am a Computer Science engineer driven by a fascination with solving complex problems. My passion lies at the intersection of robust backend engineering and intelligent systems. I enjoy the challenge of designing and building software that is not only powerful and efficient but also smart and adaptable.
+                    </p>
+                    <p class="text-slate-600 mb-4 text-lg">
+                        Through my projects, I've had the opportunity to build everything from full-stack AI applications to cloud-integrated financial systems. These experiences have solidified my skills in Java, Python, and cloud technologies like AWS. I am now looking to apply my skills and enthusiasm to tackle new challenges and contribute to innovative, real-world projects.
+                    </p>
+                </div>
+                <div class="md:col-span-2 flex justify-center items-center">
+                    <img src="photo.jpg" alt="Pravalika Gande" class="rounded-full w-64 h-64 md:w-80 md:h-80 object-cover shadow-xl">
+                </div>
+            </div>
+        </section>
+
+       <section id="skills" class="py-20 lg:py-32 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-900">Technical Skills</h2>
+            <div class="max-w-5xl mx-auto space-y-12">
+                
+                <!-- Category: Languages & Backend -->
+                <div>
+                    <h3 class="text-xl font-semibold text-slate-800 text-center mb-8">Languages & Backend</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 text-center">
+                        <div class="flex flex-col items-center"><div class="bg-white rounded-xl shadow-md p-4 flex items-center justify-center h-24 w-24 mb-3 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"><svg class="h-12 w-12" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Java</title><path d="M12.923 23.953c2.731-1.104 4.502-4.44 4.502-7.82 0-1.253-.263-2.433-.733-3.482l-7.435 7.435 3.666 3.867zm-1.846-9.37L4.54 8.046c-1.104 2.731.667 5.612 3.398 6.716 1.253.526 2.695.789 4.137.789.263 0 .526-.066.789-.131zm7.435-7.435c-2.731 1.104-4.502 4.44-4.502 7.82 0 1.253.263 2.433.733 3.482l7.435-7.435-3.666-3.867zm1.846 9.37c1.104-2.731-.667-5.612-3.398-6.716-1.253-.526-2.695-.789-4.137-.789-.263 0-.526.066-.789.131l6.537 6.537c.395-.92.685-1.905.787-2.952zM0 11.858c0 6.537 5.326 11.863 11.863 11.863 6.537 0 11.863-5.326 11.863-11.863C23.726 5.326 18.4 0 11.863 0 5.326 0 0 5.326 0 11.858z" fill="#4299E1"/></svg></div><p class="font-semibold text-slate-700">Java</p></div>
+                        <div class="flex flex-col items-center"><div class="bg-white rounded-xl shadow-md p-4 flex items-center justify-center h-24 w-24 mb-3 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"><svg class="h-12 w-12" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Python</title><path d="M23.22 15.655c-.39.638-.973 1.02-1.637 1.02-.857 0-1.54-.82-1.54-1.83v-4.347c0-1.01.683-1.83 1.54-1.83.663 0 1.246.383 1.637 1.021l1.51-1.314c-.805-1.18-2.11-1.92-3.48-1.92-2.52 0-4.56 2.04-4.56 4.56v5.04c0 2.52 2.04 4.56 4.56 4.56 1.37 0 2.675-.74 3.48-1.92zM.78 8.345c.39-.638.973-1.02 1.637-1.02.857 0 1.54.82 1.54 1.83v4.347c0 1.01-.683 1.83-1.54 1.83-.663 0-1.246-.383-1.637-1.021L.78 17.135c.805 1.18 2.11 1.92 3.48 1.92 2.52 0 4.56-2.04 4.56-4.56v-5.04c0-2.52-2.04-4.56-4.56-4.56-1.37 0-2.675.74-3.48 1.92zm10.98 10.978V1.02h4.56v6.24h-3.36c-1.02 0-1.86.84-1.86 1.86v3.36h5.22v4.8h-5.22v3.6h-4.56z" fill="#4299E1"/></svg></div><p class="font-semibold text-slate-700">Python</p></div>
+                        <div class="flex flex-col items-center"><div class="bg-white rounded-xl shadow-md p-4 flex items-center justify-center h-24 w-24 mb-3 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"><svg class="h-12 w-12" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Spring Boot</title><path d="M22.563 15.405c.03-.5.056-1 .056-1.512 0-3.267-1.29-6.22-3.376-8.397C17.155 3.408 14.28 2.07 11.1 2.07c-3.178 0-6.054 1.337-8.14 3.426C.875 7.683-.01 10.74-.01 14.01c0 .5.027 1 .056 1.512h2.247c-.027-.502-.054-1-.054-1.512 0-2.533 1.006-4.823 2.628-6.494 1.62-1.67 3.84-2.716 6.273-2.716 2.435 0 4.654 1.045 6.274 2.716 1.62 1.67 2.627 3.96 2.627 6.494 0 .5-.027 1-.054 1.512zM21.36 17.51c.01-.2.016-.39.016-.59 0-2.533-1.006-4.823-2.628-6.494-1.62-1.67-3.84-2.716-6.273-2.716-2.435 0-4.654 1.045-6.274 2.716C4.58 12.098 3.57 14.387 3.57 16.92c0 .2.006.39.015.59H0v5.01h24v-5.01Z" fill="#6DB33F"/></svg></div><p class="font-semibold text-slate-700">Spring Boot</p></div>
+                        <div class="flex flex-col items-center"><div class="bg-white rounded-xl shadow-md p-4 flex items-center justify-center h-24 w-24 mb-3 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"><svg class="h-12 w-12" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>MySQL</title><path d="M12 7.119c-1.782 0-2.458.73-3.003 1.459-.395.53-.45 1.523-.45 1.523s-1.83-1.37-2.99-1.37c-.388 0-.82.167-.82.684 0 .51.488 1.13 1.05 1.48C4.56 11.59 4 12.87 4 14.23c0 2.1 1.74 3.77 3.83 3.77 1.11 0 1.56-.47 1.94-.9.34.42 1.13.9 2.23.9 1.1 0 1.89-.48 2.23-.9.38.43 1.12.9 1.94.9 2.09 0 3.83-1.67 3.83-3.77 0-1.36-.56-2.64-1.78-3.34.56-.35 1.05-.97 1.05-1.48 0-.517-.432-.684-.82-.684-1.16 0-2.99 1.37-2.99 1.37s-.05-1-.44-1.52c-.55-.73-1.23-1.46-3.01-1.46zm-5.013 7.02c.07.13.1.28.1.44 0 1.25-.97 2.27-2.16 2.27s-2.16-1.02-2.16-2.27c0-.28.06-.55.16-.79l-.02.01c-.13-.3.12-.62.45-.62.24 0 .44.15.52.37zm10.03 0c.07.13.1.28.1.44 0 1.25-.97 2.27-2.16 2.27s-2.16-1.02-2.16-2.27c0-.28.06-.55.16-.79l-.02.01c-.13-.3.12-.62.45-.62.24 0 .44.15.52.37zM11.96 0C5.35 0 0 5.38 0 12.02S5.35 24 11.96 24c6.6 0 12.04-5.38 12.04-11.98S18.57 0 11.96 0zm0 21.8c-5.4 0-9.78-4.39-9.78-9.78s4.38-9.78 9.78-9.78 9.82 4.39 9.82 9.78-4.42 9.78-9.82 9.78z" fill="#00758F"/></svg></div><p class="font-semibold text-slate-700">MySQL</p></div>
+                        <div class="flex flex-col items-center"><div class="bg-white rounded-xl shadow-md p-4 flex items-center justify-center h-24 w-24 mb-3 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"><svg class="h-12 w-12 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg></div><p class="font-semibold text-slate-700">REST APIs</p></div>
+                    </div>
+                </div>
+
+                <!-- Category: AI/ML -->
+                 <div>
+                    <h3 class="text-xl font-semibold text-slate-800 text-center mb-8">AI / Machine Learning</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-8 text-center justify-center max-w-xl mx-auto">
+                        <div class="flex flex-col items-center"><div class="bg-white rounded-xl shadow-md p-4 flex items-center justify-center h-24 w-24 mb-3 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"><svg class="h-12 w-12 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 12a4 4 0 100-8 4 4 0 000 8z"/><path d="M12 12a4 4 0 110 8 4 4 0 010-8z"/></svg></div><p class="font-semibold text-slate-700">Agentic AI</p></div>
+                        <div class="flex flex-col items-center"><div class="bg-white rounded-xl shadow-md p-4 flex items-center justify-center h-24 w-24 mb-3 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"><svg class="h-12 w-12" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Hugging Face</title><path d="M21.16,12.5A4.49,4.49,0,0,0,22,10.25a4.5,4.5,0,1,0-8.72,1.52" fill="#FFD21E"/><path d="M2.84,12.5A4.49,4.49,0,0,1,2,10.25a4.5,4.5,0,1,1,8.72,1.52" fill="#FFD21E"/><path d="M12,15.25A4.3,4.3,0,0,0,12,6.75" fill="#FFD21E"/><path d="M12,17.25a2.5,2.5,0,1,1,2.5-2.5A2.5,2.5,0,0,1,12,17.25Z" fill="#252423"/><path d="M12,17.25a2.5,2.5,0,1,0-2.5-2.5A2.5,2.5,0,0,0,12,17.25Z" fill="#252423"/><path d="M15,14.75a.75.75,0,1,1,.75-.75A.75.75,0,0,1,15,14.75Z" fill="#252423"/><path d="M9,14.75a.75.75,0,1,0-.75-.75A.75.75,0,0,0,9,14.75Z" fill="#252423"/></svg></div><p class="font-semibold text-slate-700">Hugging Face</p></div>
+                        <div class="flex flex-col items-center"><div class="bg-white rounded-xl shadow-md p-4 flex items-center justify-center h-24 w-24 mb-3 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"><svg class="h-12 w-12" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>FAISS</title><path d="M4 8h3v8H4zM11 4h3v16h-3zM18 11h3v4h-3z" fill="#3B82F6"/></svg></div><p class="font-semibold text-slate-700">FAISS</p></div>
+                    </div>
+                </div>
+
+                <!-- Category: Cloud, DevOps & Frontend -->
+                <div>
+                     <h3 class="text-xl font-semibold text-slate-800 text-center mb-8">Cloud, DevOps & Frontend</h3>
+                     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 text-center">
+                        <div class="flex flex-col items-center"><div class="bg-white rounded-xl shadow-md p-4 flex items-center justify-center h-24 w-24 mb-3 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"><svg class="h-12 w-12" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Amazon Web Services</title><path d="M20.34 14.128c-.184.345-.49.62-.87.778-.38.158-1.036.21-1.802-.138l-.05-.027c-1.313-.62-2.18-1.92-2.12-3.34.04-1.32.88-2.5 2.05-3.08l.05-.026c.49-.24 1.02-.32 1.5-.23.48.09.91.36 1.23.77.32.41.46.91.4 1.45-.04.54-.25.96-.58 1.34a2.26 2.26 0 0 1-1.3 1.24c-.11.05-.22.1-.33.15l-1.32.61c-.19.09-.38.17-.56.24.4.15.75.36 1.02.63l.35-.18c.55-.28 1.13-.41 1.73-.39.46.01.9.11 1.3.3.4.2.73.49.97.86.24.37.36.79.36 1.23 0 .47-.14.93-.41 1.33-.28.4-.66.72-1.12.93-.46.21-1 .31-1.58.29-.64-.02-1.26-.18-1.8-.44l.82-1.25zM12.95 21.658c-1.51 0-2.83-1.02-3.1-2.45l-1.02 1.57c.72.82 1.83 1.38 3.1 1.38 1.63 0 3-1.01 3.44-2.4l-1.15-1.74c-.21.94-1.09 1.64-2.27 1.64zM24 12.758c0 4.1-3.33 7.42-7.42 7.42-1.15 0-2.22-.27-3.16-.74a1.31 1.31 0 0 1-.36-.3l-1.23-1.89c-.19.04-.38.08-.57.08-.6 0-1.17-.12-1.68-.34a4.1 4.1 0 0 1-1.4-1.21c-.37-.5-.6-1.08-.66-1.72-.07-.63.03-1.27.3-1.86.27-.58.7-1.08 1.24-1.44a4.34 4.34 0 0 1 1.77-.94c.3-.08.6-.14.9-.17.65-.08 1.3-.03 1.91.13.62.16 1.19.46 1.68.86l1.24-1.88c-1.13-1.04-2.65-1.76-4.32-1.76-4.1 0-7.42 3.32-7.42 7.42S4.8 20.178 8.9 20.178c.03 0 .07 0 .1 0 .2-.02.4-.04.6-.07a3.56 3.56 0 0 0 1.2-.56l1.01 1.54c.1.16.2.3.32.44.8.97 1.96 1.58 3.25 1.58C19.67 23.108 24 18.398 24 12.758z" fill="#FF9900"/></svg></div><p class="font-semibold text-slate-700">AWS</p></div>
+                        <div class="flex flex-col items-center"><div class="bg-white rounded-xl shadow-md p-4 flex items-center justify-center h-24 w-24 mb-3 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"><svg class="h-12 w-12" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Docker</title><path d="M23.23 9.423c-.31-.13-1.04-.37-1.92-.51-.1-.02-.2-.02-.3-.03l-4.59-.72c-.1-.02-.2-.02-.3-.03l-3.34-.52c-.1-.02-.2-.02-.3-.03L8.2 7.073c-.1 0-.2-.02-.3-.02l-1.14-.14c-.1-.02-.2-.02-.3-.02L2.73 6.783c-.92.09-1.57.18-1.9.29-.44.15-.65.34-.65.57 0 .2.18.37.5.5.31.13 1.04.36 1.92.51.1.01.2.02.3.03l4.59.72c.1.01.2.02.3.03l3.34.52c.1.01.2.02.3.03l4.28.66c.1 0 .2.02.3.02l1.14.14c.1.01.2.02.3.02l3.73.47c.92-.09 1.57-.18 1.9-.29.44-.15.65-.34.65-.57 0-.2-.18-.37-.5-.5zM3.44 3.733c-.22 0-.43.01-.63.02L.57 4.163c-.15.02-.29.06-.41.11C.05 4.313 0 4.383 0 4.473c0 .28.46.52 1.03.65l2.05.46c.21.05.42.06.63.06h.88c.19 0 .38-.01.56-.02l1.09-.13c.2-.02.39-.06.58-.1.08-.02.16-.04.24-.06l.3-.09c.2-.06.4-.13.58-.22.01 0 .01-.01.02-.01h.01c.2-.09.39-.2.56-.33.01 0 .01-.01.02-.01.19-.15.37-.32.53-.51.01 0 .01-.01.02-.01.16-.21.31-.44.43-.68l.02-.05c.03-.09.07-.17.09-.27.02-.09.02-.17.03-.26v-.04c-.01-.3-.13-.57-.34-.78-.22-.22-.52-.36-.85-.36h-1.5zM6.9 11.133H2.33c-.28 0-.5.22-.5.5v8.71c0 .28.22.5.5.5h4.57c.28 0 .5-.22.5-.5v-8.71c0-.28-.22-.5-.5-.5zm-3.23 7.8h-1v-1.71h1v1.71zm0-2.51h-1v-1.71h1v1.71zm0-2.5h-1v-1.71h1v1.71zm2.15 5.01h-1v-1.71h1v1.71zm0-2.51h-1v-1.71h1v1.71zm0-2.5h-1v-1.71h1v1.71z" fill="#0db7ed"/></svg></div><p class="font-semibold text-slate-700">Docker</p></div>
+                        <div class="flex flex-col items-center"><div class="bg-white rounded-xl shadow-md p-4 flex items-center justify-center h-24 w-24 mb-3 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"><svg class="h-12 w-12 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg></div><p class="font-semibold text-slate-700">CI/CD</p></div>
+                        <div class="flex flex-col items-center"><div class="bg-white rounded-xl shadow-md p-4 flex items-center justify-center h-24 w-24 mb-3 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"><svg class="h-12 w-12" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Git</title><path d="M23.515 11.22L12.78 21.954a.731.731 0 0 1-1.034 0L.485 11.22a.731.731 0 0 1 0-1.034L11.22.451a.731.731 0 0 1 1.034 0l11.261 10.735a.731.731 0 0 1 0 1.034zM9.498 7.37a2.128 2.128 0 1 0 0-4.256 2.128 2.128 0 0 0 0 4.256zm7.133 7.133a2.128 2.128 0 1 0 0-4.256 2.128 2.128 0 0 0 0 4.256zm-7.133 0a2.128 2.128 0 1 0 0-4.256 2.128 2.128 0 0 0 0 4.256zM11.97 3.23a.709.709 0 0 0-.709.709v14.954a.709.709 0 1 0 1.418 0V3.939a.709.709 0 0 0-.709-.709z" fill="#F05033"/></svg></div><p class="font-semibold text-slate-700">Git</p></div>
+                        <div class="flex flex-col items-center"><div class="bg-white rounded-xl shadow-md p-4 flex items-center justify-center h-24 w-24 mb-3 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"><svg class="h-12 w-12" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>React</title><circle cx="12" cy="12" r="2" fill="#61DAFB"/><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="#61DAFB" stroke-width="1" fill="none" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="#61DAFB" stroke-width="1" fill="none" transform="rotate(120 12 12)"/></svg></div><p class="font-semibold text-slate-700">React.js</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 lg:py-32 reveal bg-white rounded-2xl shadow-sm">
+            <div class="px-6">
+                 <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-900">Projects</h2>
+                 <div class="grid md:grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-slate-50 border border-slate-200 p-6 md:p-8 rounded-xl flex flex-col hover:shadow-lg transition-shadow duration-300">
+                        <h3 class="text-xl font-bold mb-2 text-sky-600">Cloud-Integrated Bank Management System</h3>
+                        <p class="text-slate-600 flex-grow mb-6">
+                            Enhanced a Java banking application by integrating it with AWS for real-time fraud alerts (SNS) and secure transaction logging (S3).
+                        </p>
+                        <button onclick="openModal('modal-bank')" class="mt-6 w-full text-center bg-slate-700 hover:bg-slate-800 text-white font-semibold py-2 px-4 rounded-lg transition">Learn More</button>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-6 md:p-8 rounded-xl flex flex-col hover:shadow-lg transition-shadow duration-300">
+                        <h3 class="text-xl font-bold mb-2 text-sky-600">Project CortexOne - Agentic AI Platform</h3>
+                        <p class="text-slate-600 flex-grow mb-6">
+                            Designing a modular AI system with autonomous agents for document ingestion, summarization, and Q&A, featuring a central orchestrator.
+                        </p>
+                        <button onclick="openModal('modal-cortexone')" class="mt-6 w-full text-center bg-slate-700 hover:bg-slate-800 text-white font-semibold py-2 px-4 rounded-lg transition">Learn More</button>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-6 md:p-8 rounded-xl flex flex-col hover:shadow-lg transition-shadow duration-300 lg:col-span-2">
+                        <h3 class="text-xl font-bold mb-2 text-sky-600">ChatBot for Medical Queries</h3>
+                        <p class="text-slate-600 flex-grow mb-6">
+                            A full-stack medical chatbot using a Retrieval-Augmented Generation (RAG) framework, combining Mistral 7B's generation with FAISS's high-speed retrieval.
+                        </p>
+                         <button onclick="openModal('modal-chatbot')" class="mt-6 w-full text-center bg-slate-700 hover:bg-slate-800 text-white font-semibold py-2 px-4 rounded-lg transition">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="py-20 lg:py-32 reveal">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-900">Education</h2>
+            <div class="max-w-3xl mx-auto border-l-2 border-sky-200 pl-8">
+                <div class="space-y-12">
+                    <div class="relative">
+                        <div class="absolute -left-10 top-1.5 h-3 w-3 rounded-full bg-sky-500"></div>
+                        <p class="text-slate-500 font-medium mb-1">2022 - 2026</p>
+                        <h3 class="text-xl font-bold text-slate-800">Keshav Memorial Institute of Technology</h3>
+                        <p class="text-slate-600">B.Tech in Computer Science Engineering (CGPA: 8.3)</p>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -left-10 top-1.5 h-3 w-3 rounded-full bg-sky-500"></div>
+                        <p class="text-slate-500 font-medium mb-1">2020 - 2022</p>
+                        <h3 class="text-xl font-bold text-slate-800">Johnson Grammar School</h3>
+                        <p class="text-slate-600">ISC - Class XII (Percentage: 87%)</p>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute -left-10 top-1.5 h-3 w-3 rounded-full bg-sky-500"></div>
+                        <p class="text-slate-500 font-medium mb-1">2009 - 2020</p>
+                        <h3 class="text-xl font-bold text-slate-800">Johnson Grammar School</h3>
+                        <p class="text-slate-600">ICSE - Class X (Percentage: 90%)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 lg:py-32 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-slate-900">Get In Touch</h2>
+            <p class="text-lg text-slate-600 max-w-xl mx-auto mb-8">
+                I'm actively looking for new opportunities and collaborations. If you have a project in mind or just want to connect, my inbox is always open!
+            </p>
+            <a href="mailto:your.email@example.com" class="inline-block bg-sky-600 hover:bg-sky-800 text-white font-bold text-lg py-4 px-8 rounded-lg transition-transform transform hover:scale-105">
+                Say Hello
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white">
+        <div class="container mx-auto px-6 py-8 text-center text-slate-500">
+             <div class="flex justify-center items-center space-x-6 mb-8">
+                    <a href="https://linkedin.com/in/pravalika-gande-a96113315/" target="_blank" class="text-slate-500 hover:text-sky-500 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg>
+                    </a>
+                    <a href="https://github.com/pravalikagande2" target="_blank" class="text-slate-500 hover:text-sky-500 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg>
+                    </a>
+                    <a href="https://leetcode.com/u/Pravalikagande/" target="_blank" class="text-slate-500 hover:text-sky-500 transition-colors">
+                       <svg class="w-6 h-6" fill="currentColor" role="img" viewBox="0 0 24 24"><path d="M13.48 4.26a1.75 1.75 0 0 0-2.96 0L4.92 18H2.25a.75.75 0 0 0 0 1.5h2.92a1.75 1.75 0 0 0 1.5-2.61L12 5.51l5.33 11.39a1.75 1.75 0 0 0 1.5 2.61h2.92a.75.75 0 0 0 0-1.5h-2.67l-5.6-12.14z"/></svg>
+                    </a>
+                </div>
+            <p>&copy; 2025 Pravalika Gande. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- MODALS SECTION -->
+    <div id="modal-bank" class="modal-backdrop hidden" onclick="closeModal('modal-bank')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button onclick="closeModal('modal-bank')" class="absolute top-4 right-6 text-2xl text-slate-400 hover:text-slate-800">&times;</button>
+            <h2 class="text-2xl font-bold text-sky-600 mb-4">Cloud-Integrated Bank Management System</h2>
+            <div class="text-slate-600 space-y-4">
+                <p>This project showcases the enhancement of a standard command-line banking application into a modern, cloud-aware system by integrating it with Amazon Web Services.</p>
+                <img src="bank-arch.png" alt="Architecture diagram" class="rounded-lg border border-slate-200 w-full my-4">
+            </div>
+        </div>
+    </div>
+    <div id="modal-cortexone" class="modal-backdrop hidden" onclick="closeModal('modal-cortexone')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button onclick="closeModal('modal-cortexone')" class="absolute top-4 right-6 text-2xl text-slate-400 hover:text-slate-800">&times;</button>
+            <h2 class="text-2xl font-bold text-sky-600 mb-4">Project CortexOne - Agentic AI Platform</h2>
+            <div class="text-slate-600 space-y-4">
+                 <p>This project focuses on the design of a modular AI system where autonomous software agents collaborate to process and understand complex documents.</p>
+                 <img src="cortexone-architecture.svg" alt="Architecture diagram for CortexOne" class="rounded-lg border border-slate-200 w-full my-4">
+            </div>
+        </div>
+    </div>
+    <div id="modal-chatbot" class="modal-backdrop hidden" onclick="closeModal('modal-chatbot')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+             <button onclick="closeModal('modal-chatbot')" class="absolute top-4 right-6 text-2xl text-slate-400 hover:text-slate-800">&times;</button>
+             <h2 class="text-2xl font-bold text-sky-600 mb-4">ChatBot for Medical Queries</h2>
+             <div class="text-slate-600 space-y-4">
+                 <p>This full-stack application provides reliable medical information through a conversational AI, built on a Retrieval-Augmented Generation (RAG) framework.</p>
+                 <img src="chatbot-arch.svg" alt="RAG Architecture for the medical chatbot" class="rounded-lg border border-slate-200 w-full my-4">
+             </div>
+        </div>
+    </div>
+
+    <script>
+        // JS for revealing sections on scroll and handling modals
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            const sections = document.querySelectorAll('.reveal');
+            sections.forEach(section => { observer.observe(section); });
+        });
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        document.addEventListener('keydown', function (event) {
+            if (event.key === "Escape") {
+                document.querySelectorAll('.modal-backdrop').forEach(modal => {
+                    if (!modal.classList.contains('hidden')) {
+                        closeModal(modal.id);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
